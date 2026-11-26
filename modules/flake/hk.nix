@@ -39,7 +39,12 @@
             builtin = config.hk-nix.builtins.ty;
             # Resolve third-party imports against the project's Python environment.
             check = "${lib.getExe pkgs.ty} check --python ${
-              lib.getExe (pkgs.python3.withPackages (ps: [ ps.rich ]))
+              lib.getExe (
+                pkgs.python3.withPackages (ps: [
+                  ps.fonttools
+                  ps.rich
+                ])
+              )
             } {{files}}";
           };
           write-files = {

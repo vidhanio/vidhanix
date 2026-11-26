@@ -4,6 +4,7 @@ let
       lib,
       pkgs,
       nushell,
+      python3,
       stdenvNoCC,
       fetchFromGitHub,
       nix-update-script,
@@ -222,6 +223,7 @@ let
           ];
         }
       );
+      python = python3.withPackages (ps: [ ps.fonttools ]);
     in
     stdenvNoCC.mkDerivation {
       pname = "hypnotizehud";
@@ -243,6 +245,8 @@ let
         runHook preInstall
 
         cp -a . "$out"
+        ${python.interpreter} ${./flush-glyphs.py} \
+          "$out"/resource/scheme/fonts/{hypnotize_icons_linux.ttf,tf2_class_icons_linux.ttf,readyup_symbols_linux.otf}
         ${nushell}/bin/nu --no-config-file ${./customizer.nu} --root "$out" --config ${config}
 
         runHook postInstall
