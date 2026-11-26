@@ -108,6 +108,15 @@
           background = rgb "base00" 200;
         };
         pauseMenuBackground = "transparent";
+        mainMenuBackground = pkgs.runCommandLocal "background.vtf" { } ''
+          ${lib.getExe pkgs.python3} ${./solid-vtf.py} ${
+            lib.concatMapStringsSep " " (channel: stylixColors."base01-rgb-${channel}") [
+              "r"
+              "g"
+              "b"
+            ]
+          } "$out"
+        '';
       };
 
       fetchGameBananaFile =

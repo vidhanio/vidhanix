@@ -1,10 +1,10 @@
-{ inputs, lib, ... }:
+{ lib, ... }:
 {
   profiles.pc = {
     module.stylix = {
       enable = true;
       polarity = "dark";
-      base16Scheme = "${inputs.tinted-schemes}/base16/catppuccin-mocha.yaml";
+      base16Scheme = ./theme.yaml;
     };
 
     homeModule = {
