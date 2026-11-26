@@ -27,6 +27,8 @@ let
       pauseMenuBackground ? "grey",
       # VTF copied over the main-menu background; null keeps the HUD background.
       mainMenuBackground ? null,
+      # RGB applied to the main menu's LOADING texture; null keeps the HUD color.
+      loadingTextColor ? null,
       # Argument passed to `engine`, e.g. "connect 1.2.3.4:27015" or "map cp_badlands".
       favoriteServer ? null,
       speedometer ? false,
@@ -115,6 +117,13 @@ let
         else
           throw "hypnotizehud: color ${name} must be four space-separated integers";
 
+      rgbColor =
+        name: value:
+        if builtins.isString value && builtins.match "[0-9]+ [0-9]+ [0-9]+" value != null then
+          value
+        else
+          throw "hypnotizehud: ${name} must be three space-separated integers";
+
       crosshairConfig = {
         enable = false;
         type = "?";
@@ -160,6 +169,9 @@ let
           toString mainMenuBackground
         else
           throw "hypnotizehud: mainMenuBackground must be a .vtf file";
+
+      loadingTextColorConfig =
+        if loadingTextColor == null then null else rgbColor "loadingTextColor" loadingTextColor;
 
       favoriteServerConfig =
         if favoriteServer == null then
@@ -245,6 +257,9 @@ let
         runHook preInstall
 
         cp -a . "$out"
+        ${lib.optionalString (loadingTextColorConfig != null) ''
+          ${python.interpreter} ${./tint-vtf.py} "$out/materials/console/startup_loading.vtf" ${loadingTextColorConfig}
+        ''}
         ${python.interpreter} ${./flush-glyphs.py} \
           "$out"/resource/scheme/fonts/{hypnotize_icons_linux.ttf,tf2_class_icons_linux.ttf,readyup_symbols_linux.otf}
         ${nushell}/bin/nu --no-config-file ${./customizer.nu} --root "$out" --config ${config}

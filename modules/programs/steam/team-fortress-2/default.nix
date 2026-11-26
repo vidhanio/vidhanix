@@ -9,9 +9,10 @@
     }:
     let
       stylixColors = config.lib.stylix.colors;
-      rgb =
-        name: alpha:
-        "${stylixColors."${name}-rgb-r"} ${stylixColors."${name}-rgb-g"} ${stylixColors."${name}-rgb-b"} ${toString alpha}";
+      rgbChannels =
+        name:
+        "${stylixColors."${name}-rgb-r"} ${stylixColors."${name}-rgb-g"} ${stylixColors."${name}-rgb-b"}";
+      rgb = name: alpha: "${rgbChannels name} ${toString alpha}";
       opaque = name: rgb name 255;
 
       qualityColors = {
@@ -117,6 +118,7 @@
             ]
           } "$out"
         '';
+        loadingTextColor = rgbChannels "base05";
       };
 
       fetchGameBananaFile =
