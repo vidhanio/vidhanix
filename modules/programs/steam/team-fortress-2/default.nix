@@ -15,26 +15,27 @@
       opaque = name: rgb name 255;
 
       qualityColors = {
-        Normal = opaque "base03";
-        Genuine = opaque "base0B";
-        Unusual = opaque "base0E";
-        Vintage = opaque "base0D";
+        Normal = opaque "base02";
         Unique = opaque "base0A";
-        Community = opaque "base0B";
-        Developer = opaque "base0E";
-        SelfMade = opaque "base0B";
-        Customized = opaque "base0D";
+        Vintage = opaque "base0D";
+        Genuine = opaque "base0B";
         Strange = opaque "base09";
-        Completed = opaque "base0C";
+        Unusual = opaque "base0E";
         Haunted = opaque "base0C";
         Collectors = opaque "base08";
-        PaintkitWeapon = opaque "base06";
+        Developer = opaque "base0E";
+        Community = opaque "base0B";
+        SelfMade = opaque "base0B";
+        Customized = opaque "base0D";
+        Completed = opaque "base0E";
+        PaintkitWeapon = opaque "base05";
+
         GradedWeaponDefault = opaque "base04";
         CivilianGrade = opaque "base06";
         FreelanceGrade = opaque "base0C";
         MercenaryGrade = opaque "base0D";
         CommandoGrade = opaque "base0E";
-        AssassinGrade = opaque "base09";
+        AssassinGrade = opaque "base0E";
         EliteGrade = opaque "base08";
       };
 
@@ -49,25 +50,25 @@
 
         Shadow = rgb "base00" 175;
 
-        Buffed_Health = opaque "base0D";
-        Buffed_Health_Pulse = opaque "base0C";
+        Buffed_Health = opaque "base0C";
+        Buffed_Health_Pulse = opaque "base0D";
 
         Low_Health = opaque "base08";
-        Low_Health_Pulse = opaque "base08";
+        Low_Health_Pulse = opaque "base09";
 
         Ammo_In_Clip = opaque "base05";
         Ammo_In_Reserve = opaque "base05";
         Ammo_No_Clip = opaque "base05";
 
         Low_Ammo_In_Clip = opaque "base08";
-        Low_Ammo_In_Clip_Pulse = opaque "base08";
+        Low_Ammo_In_Clip_Pulse = opaque "base09";
         Low_Ammo_In_Reserve = opaque "base08";
-        Low_Ammo_In_Reserve_Pulse = opaque "base08";
+        Low_Ammo_In_Reserve_Pulse = opaque "base09";
         Low_Ammo_No_Clip = opaque "base08";
-        Low_Ammo_No_Clip_Pulse = opaque "base08";
+        Low_Ammo_No_Clip_Pulse = opaque "base09";
 
-        Full_Ubercharge = opaque "base0D";
-        Full_Ubercharge_Pulse = opaque "base0C";
+        Full_Ubercharge = opaque "base0C";
+        Full_Ubercharge_Pulse = opaque "base0D";
 
         Heal_Numbers = opaque "base0B";
         Last_Damage_Done = opaque "base05";
@@ -80,14 +81,14 @@
         Green = opaque "base0B";
 
         Main_Theme = opaque "base0D";
-        White = opaque "base05";
-        White_Dark = opaque "base04";
-        White_Gray = opaque "base03";
+        White = opaque "base06";
+        White_Dark = opaque "base05";
+        White_Gray = opaque "base04";
         Gray_Light = opaque "base03";
-        Gray_Medium = opaque "base01";
-        Gray_Dark = opaque "base01";
-        Gray_Darker = opaque "base00";
-        Gray_Darkest = opaque "base00";
+        Gray_Medium = opaque "base03";
+        Gray_Dark = opaque "base02";
+        Gray_Darker = opaque "base01";
+        Gray_Darkest = opaque "base01";
         Black_Light = opaque "base00";
         Black_Dark = opaque "base00";
         Black = opaque "base00";
@@ -95,7 +96,10 @@
         TransparentLightBlack = rgb "base00" 100;
       }
       // qualityColors
-      // lib.mapAttrs' (name: value: lib.nameValuePair "${name}_Hover" value) qualityColors;
+      // lib.mapAttrs' (name: value: lib.nameValuePair "${name}_Hover" value) qualityColors
+      // {
+        Normal_Hover = opaque "base03";
+      };
 
       hypnotizehud = self'.packages.hypnotizehud.override {
         colors = themeColors;
