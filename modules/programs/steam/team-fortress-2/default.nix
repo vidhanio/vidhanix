@@ -169,9 +169,9 @@
                 hud_combattext_green ${stylixColors."base05-rgb-g"}
                 hud_combattext_blue ${stylixColors."base05-rgb-b"}
 
-                cl_crosshair_red ${stylixColors."base05-rgb-r"}
-                cl_crosshair_green ${stylixColors."base05-rgb-g"}
-                cl_crosshair_blue ${stylixColors."base05-rgb-b"}
+                cl_crosshair_red ${stylixColors."base0B-rgb-r"}
+                cl_crosshair_green ${stylixColors."base0B-rgb-g"}
+                cl_crosshair_blue ${stylixColors."base0B-rgb-b"}
               '';
               "tf/custom/tf/cfg/app/setup_hook.cfg".source = ./assets/tf/cfg/app/setup_hook.cfg;
               "tf/custom/tf/cfg/jump.cfg".source = ./assets/tf/cfg/jump.cfg;
