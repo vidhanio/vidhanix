@@ -163,11 +163,15 @@
               "tf/custom/loadouts.vpk".source = ./assets/loadouts.vpk;
               "tf/custom/mastercomfig-base.vpk".source =
                 "${self'.packages.mastercomfig}/presets/mastercomfig-base.vpk";
-              "tf/custom/tf/cfg/app/damagenumbers.cfg".text = ''
+              "tf/custom/tf/cfg/app/stylix.cfg".text = ''
                 hud_combattext 1
-                hud_combattext_red ${toString (lib.toInt stylixColors."base05-rgb-r")}
-                hud_combattext_green ${toString (lib.toInt stylixColors."base05-rgb-g")}
-                hud_combattext_blue ${toString (lib.toInt stylixColors."base05-rgb-b")}
+                hud_combattext_red ${stylixColors."base05-rgb-r"}
+                hud_combattext_green ${stylixColors."base05-rgb-g"}
+                hud_combattext_blue ${stylixColors."base05-rgb-b"}
+
+                cl_crosshair_red ${stylixColors."base05-rgb-r"}
+                cl_crosshair_green ${stylixColors."base05-rgb-g"}
+                cl_crosshair_blue ${stylixColors."base05-rgb-b"}
               '';
               "tf/custom/tf/cfg/app/setup_hook.cfg".source = ./assets/tf/cfg/app/setup_hook.cfg;
               "tf/custom/tf/cfg/jump.cfg".source = ./assets/tf/cfg/jump.cfg;
