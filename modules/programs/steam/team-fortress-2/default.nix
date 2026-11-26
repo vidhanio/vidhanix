@@ -102,8 +102,28 @@
         Normal_Hover = opaque "base03";
       };
 
+      sourceColors = {
+        Main_Theme = opaque "base0D";
+
+        DarkBG = opaque "base00";
+        DarkBGInactive = rgb "base00" 125;
+        LightBG = opaque "base02";
+        LightBGInactive = rgb "base02" 125;
+
+        White = opaque "base06";
+        Black = opaque "base00";
+        OffWhite = opaque "base05";
+        DullWhite = opaque "base04";
+        ControlBlack = opaque "base02";
+
+        "Border.DarkSolid" = opaque "base00";
+        "FrameTitleButton.FgColor" = rgb "base05" 196;
+        "FrameTitleBar.DisabledTextColor" = rgb "base06" 192;
+      };
+
       hypnotizehud = self'.packages.hypnotizehud.override {
         colors = themeColors;
+        inherit sourceColors;
         fontFamily = "${config.stylix.fonts.sansSerif.name} ExtraBold";
         chat = {
           background = rgb "base00" 200;

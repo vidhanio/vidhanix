@@ -14,6 +14,7 @@ def main [--root: path, --config: path]: nothing -> nothing {
     select-base ($root | path join "customizations/transparent_viewmodels.res") (if $cfg.transparentViewmodels { "transparent_viewmodels.res" } else { null })
 
     patch-colors ($root | path join "customizations/colors.res") $cfg.colors
+    patch-colors ($root | path join "resource/sourcescheme.res") $cfg.sourceColors
 
     (patch-block-key
         ($root | path join "resource/ui/basechat.res")

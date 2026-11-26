@@ -12,6 +12,9 @@ let
       # Entries for customizations/colors.res, e.g. { Crosshair = "213 213 213 255"; }.
       colors ? { },
 
+      # Entries for resource/sourcescheme.res, which GameUI windows use.
+      sourceColors ? { },
+
       # Preset font from customizations/alternative_fonts.res.
       font ? "rubik",
       # Installed font family used instead of the preset; overrides `font`.
@@ -188,6 +191,7 @@ let
           font = if fontFamilyConfig == null then fontFiles.${fontName} else null;
           fontFamily = fontFamilyConfig;
           colors = lib.mapAttrs (name: value: color name value) colors;
+          sourceColors = lib.mapAttrs (name: value: color name value) sourceColors;
           crosshair = {
             enable = boolean "crosshair.enable" crosshairConfig.enable;
             type = text "crosshair.type" crosshairConfig.type;
