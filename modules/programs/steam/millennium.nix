@@ -13,15 +13,31 @@
 
   profiles.pc.homeModule =
     { config, pkgs, ... }:
+    let
+      adwaita = pkgs.fetchFromGitHub {
+        owner = "tkashkin";
+        repo = "Adwaita-for-Steam";
+        rev = "e119cbdcdec6cd868a9c4afa47e6a5d6d348f342";
+        hash = "sha256-BflUVdtuAEDhtoEkF9w0JntaKVUNud3prxMGDST+Tkk=";
+      };
+    in
     {
       programs.millennium = {
         enable = true;
-        themes.Adwaita = pkgs.fetchFromGitHub {
-          owner = "tkashkin";
-          repo = "Adwaita-for-Steam";
-          rev = "e119cbdcdec6cd868a9c4afa47e6a5d6d348f342";
-          hash = "sha256-BflUVdtuAEDhtoEkF9w0JntaKVUNud3prxMGDST+Tkk=";
-        };
+        # Millennium only injects dynamic theme colors when the manifest declares
+        # `RootColors`; the marker file lets Stylix supply them via `themeColors`.
+        themes.Adwaita =
+          pkgs.runCommandLocal "adwaita-for-steam"
+            {
+              nativeBuildInputs = [ pkgs.jq ];
+            }
+            ''
+              cp -r ${adwaita} $out
+              chmod -R u+w $out
+              jq '.RootColors = "millennium.css"' $out/skin.json > skin.json
+              mv skin.json $out/skin.json
+              printf ':root {}\n' > $out/millennium.css
+            '';
         settings.themes = {
           activeTheme = "Adwaita";
           conditions.Adwaita = {
