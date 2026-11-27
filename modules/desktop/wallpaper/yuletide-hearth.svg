@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Yuletide Hearth Minimalist Christmas Night Pine Forest Silhouette Wallpaper">
+  <defs>
+    <!-- Clip path for clean flat moon shading (no glow/blur) -->
+    <clipPath id="moon-clip">
+      <circle cx="1520" cy="215" r="74"/>
+    </clipPath>
+    <!-- Reusable Wide & Graceful Pine Silhouette 1: 5-Tier Grand Fir (width ~264, height 340) -->
+    <g id="pine-grand">
+      <path d="M 0,-340&#10;                   C -12,-314 -26,-292 -42,-278 Q -26,-272 -18,-272&#10;                   C -36,-248 -54,-226 -72,-210 Q -48,-202 -36,-202&#10;                   C -58,-178 -78,-156 -98,-140 Q -68,-132 -54,-132&#10;                   C -76,-108 -98,-86 -118,-68 Q -86,-60 -68,-60&#10;                   C -90,-36 -112,-16 -132,0&#10;                   Q -66,14 0,10 Q 66,14 132,0&#10;                   C 112,-16 90,-36 68,-60 Q 86,-60 118,-68&#10;                   C 98,-86 76,-108 54,-132 Q 68,-132 98,-140&#10;                   C 78,-156 58,-178 36,-202 Q 48,-202 72,-210&#10;                   C 54,-226 36,-248 18,-272 Q 26,-272 42,-278&#10;                   C 26,-292 12,-314 0,-340 Z"/>
+      <rect x="-12" y="6" width="24" height="36"/>
+    </g>
+    <!-- Reusable Wide & Graceful Pine Silhouette 2: 4-Tier Lush Spruce (width ~232, height 280) -->
+    <g id="pine-lush">
+      <path d="M 0,-280&#10;                   C -13,-252 -28,-228 -44,-214 Q -28,-208 -20,-208&#10;                   C -39,-184 -58,-162 -76,-146 Q -52,-138 -40,-138&#10;                   C -61,-114 -81,-92 -100,-74 Q -70,-66 -56,-66&#10;                   C -77,-42 -97,-18 -116,0&#10;                   Q -58,13 0,9 Q 58,13 116,0&#10;                   C 97,-18 77,-42 56,-66 Q 70,-66 100,-74&#10;                   C 81,-92 61,-114 40,-138 Q 52,-138 76,-146&#10;                   C 58,-162 39,-184 20,-208 Q 28,-208 44,-214&#10;                   C 28,-228 13,-252 0,-280 Z"/>
+      <rect x="-11" y="5" width="22" height="34"/>
+    </g>
+    <!-- Reusable Wide & Graceful Pine Silhouette 3: 4-Tier Broad Alpine Pine (width ~236, height 250) -->
+    <g id="pine-grace">
+      <path d="M 0,-250&#10;                   C -14,-226 -30,-204 -48,-190 Q -30,-184 -22,-184&#10;                   C -42,-162 -62,-142 -80,-128 Q -54,-120 -42,-120&#10;                   C -64,-98 -85,-78 -104,-64 Q -74,-56 -60,-56&#10;                   C -80,-34 -100,-15 -118,0&#10;                   Q -59,12 0,8 Q 59,12 118,0&#10;                   C 100,-15 80,-34 60,-56 Q 74,-56 104,-64&#10;                   C 85,-78 64,-98 42,-120 Q 54,-120 80,-128&#10;                   C 62,-142 42,-162 22,-184 Q 30,-184 48,-190&#10;                   C 30,-204 14,-226 0,-250 Z"/>
+      <rect x="-11" y="5" width="22" height="32"/>
+    </g>
+  </defs>
+  <!-- ============================================================
+               BACKGROUND: FLAT DARK GREEN NIGHT SKY (@base00@)
+               ============================================================ -->
+  <g id="layer-sky">
+    <rect x="0" y="0" width="1920" height="1080" fill="@base00@"/>
+  </g>
+  <!-- ============================================================
+               CELESTIAL: DELICATE STARS & CRISP MINIMALIST FULL MOON (NO GLOW)
+               ============================================================ -->
+  <g id="layer-celestial">
+    <!-- Delicate Winter Stars -->
+    <g fill="@base07@">
+      <circle cx="140" cy="110" r="1.8" opacity="0.85"/>
+      <circle cx="290" cy="185" r="1.3" opacity="0.65"/>
+      <circle cx="425" cy="95" r="2.1" opacity="0.80"/>
+      <circle cx="560" cy="210" r="1.4" opacity="0.60"/>
+      <circle cx="695" cy="125" r="1.7" opacity="0.75"/>
+      <circle cx="845" cy="85" r="2.2" opacity="0.85"/>
+      <circle cx="980" cy="190" r="1.4" opacity="0.65"/>
+      <circle cx="1115" cy="115" r="1.9" opacity="0.80"/>
+      <circle cx="1260" cy="165" r="1.5" opacity="0.70"/>
+      <circle cx="1365" cy="90" r="1.6" opacity="0.75"/>
+      <circle cx="1715" cy="120" r="2.0" opacity="0.80"/>
+      <circle cx="1825" cy="215" r="1.5" opacity="0.65"/>
+      <circle cx="215" cy="295" r="1.3" opacity="0.55"/>
+      <circle cx="635" cy="290" r="1.4" opacity="0.55"/>
+      <circle cx="1055" cy="285" r="1.6" opacity="0.60"/>
+      <circle cx="1775" cy="340" r="1.4" opacity="0.55"/>
+    </g>
+    <!-- Crisp 4-Point Twinkle Stars -->
+    <g fill="@base0A@" opacity="0.85">
+      <path d="M 355 145 L 357 151 L 363 153 L 357 155 L 355 161 L 353 155 L 347 153 L 353 151 Z"/>
+      <path d="M 1185 88 L 1187 94 L 1193 96 L 1187 98 L 1185 104 L 1183 98 L 1177 96 L 1183 94 Z"/>
+      <path d="M 1680 280 L 1681.5 284.5 L 1686 286 L 1681.5 287.5 L 1680 292 L 1678.5 287.5 L 1674 286 L 1678.5 284.5 Z"/>
+    </g>
+    <!-- Crisp Flat Full Moon (No Glow) -->
+    <circle cx="1520" cy="215" r="74" fill="@base07@"/>
+    <g clip-path="url(#moon-clip)">
+      <circle cx="1496" cy="198" r="72" fill="@base05@" opacity="0.35"/>
+      <circle cx="1548" cy="192" r="16" fill="@base05@" opacity="0.45"/>
+      <circle cx="1508" cy="236" r="11" fill="@base05@" opacity="0.40"/>
+      <circle cx="1552" cy="244" r="7" fill="@base05@" opacity="0.35"/>
+    </g>
+  </g>
+  <!-- ============================================================
+               DEPTH PLANE 1: DISTANT RIDGE & EVERGREEN SILHOUETTES (@base02@)
+               ============================================================ -->
+  <g id="layer-forest-far" fill="@base02@">
+    <path d="M 0,745 Q 320,665 680,715 T 1360,695 T 1920,730 L 1920,1080 L 0,1080 Z"/>
+    <use href="#pine-grace" transform="translate(65, 745) scale(0.68)"/>
+    <use href="#pine-lush" transform="translate(175, 725) scale(0.62)"/>
+    <use href="#pine-grand" transform="translate(295, 710) scale(0.66)"/>
+    <use href="#pine-grace" transform="translate(420, 705) scale(0.60)"/>
+    <use href="#pine-lush" transform="translate(555, 718) scale(0.64)"/>
+    <use href="#pine-grand" transform="translate(690, 728) scale(0.62)"/>
+    <use href="#pine-grace" transform="translate(835, 722) scale(0.66)"/>
+    <use href="#pine-lush" transform="translate(970, 712) scale(0.60)"/>
+    <use href="#pine-grand" transform="translate(1100, 704) scale(0.65)"/>
+    <use href="#pine-grace" transform="translate(1245, 702) scale(0.62)"/>
+    <use href="#pine-lush" transform="translate(1385, 706) scale(0.68)"/>
+    <use href="#pine-grand" transform="translate(1520, 715) scale(0.62)"/>
+    <use href="#pine-grace" transform="translate(1660, 722) scale(0.66)"/>
+    <use href="#pine-lush" transform="translate(1795, 728) scale(0.64)"/>
+    <use href="#pine-grand" transform="translate(1900, 735) scale(0.60)"/>
+  </g>
+  <!-- ============================================================
+               DEPTH PLANE 2: MIDGROUND RIDGE & EVERGREEN SILHOUETTES (@base01@)
+               ============================================================ -->
+  <g id="layer-forest-mid" fill="@base01@">
+    <path d="M 0,835 Q 420,775 880,825 T 1920,810 L 1920,1080 L 0,1080 Z"/>
+    <use href="#pine-lush" transform="translate(80, 845) scale(0.86)"/>
+    <use href="#pine-grand" transform="translate(230, 832) scale(0.82)"/>
+    <!-- Leftmost prominent midground tree (no lights) -->
+    <use href="#pine-grand" transform="translate(415, 830) scale(0.88)"/>
+    <use href="#pine-grace" transform="translate(635, 828) scale(0.84)"/>
+    <use href="#pine-lush" transform="translate(815, 834) scale(0.88)"/>
+    <use href="#pine-grace" transform="translate(990, 830) scale(0.80)"/>
+    <!-- Featured midground decorated pine -->
+    <use href="#pine-grand" transform="translate(1155, 822) scale(0.94)"/>
+    <use href="#pine-lush" transform="translate(1335, 820) scale(0.84)"/>
+    <use href="#pine-grace" transform="translate(1485, 818) scale(0.80)"/>
+    <use href="#pine-grand" transform="translate(1675, 816) scale(0.90)"/>
+    <use href="#pine-lush" transform="translate(1845, 822) scale(0.86)"/>
+  </g>
+  <!-- ============================================================
+               DEPTH PLANE 3: FOREGROUND RIDGE & EVERGREEN SILHOUETTES (@base00@)
+               ============================================================ -->
+  <g id="layer-forest-near" fill="@base00@">
+    <path d="M 0,945 Q 480,910 960,960 T 1920,930 L 1920,1080 L 0,1080 Z"/>
+    <use href="#pine-grand" transform="translate(95, 968) scale(1.14)"/>
+    <use href="#pine-grace" transform="translate(275, 962) scale(0.98)"/>
+    <!-- Featured foreground decorated pine (left-center) -->
+    <use href="#pine-grand" transform="translate(505, 962) scale(1.18)"/>
+    <use href="#pine-grace" transform="translate(745, 972) scale(0.96)"/>
+    <!-- Featured foreground decorated pine (center) -->
+    <use href="#pine-lush" transform="translate(955, 976) scale(0.92)"/>
+    <use href="#pine-grace" transform="translate(1290, 964) scale(0.98)"/>
+    <!-- Featured foreground decorated pine (right) -->
+    <use href="#pine-grand" transform="translate(1535, 948) scale(1.12)"/>
+    <use href="#pine-lush" transform="translate(1785, 954) scale(1.08)"/>
+  </g>
+  <!-- ============================================================
+               TOGGLEABLE LAYER: GENTLE SNOWFALL DOTS (@base07@ & @base05@)
+               ============================================================ -->
+  <g id="layer-snow">
+    <g fill="@base07@">
+      <circle cx="85" cy="140" r="2.2" opacity="0.55"/>
+      <circle cx="210" cy="360" r="1.8" opacity="0.45"/>
+      <circle cx="340" cy="430" r="2.6" opacity="0.55"/>
+      <circle cx="465" cy="480" r="2.0" opacity="0.50"/>
+      <circle cx="590" cy="180" r="1.6" opacity="0.40"/>
+      <circle cx="715" cy="410" r="2.8" opacity="0.65"/>
+      <circle cx="840" cy="295" r="2.0" opacity="0.50"/>
+      <circle cx="965" cy="520" r="2.4" opacity="0.55"/>
+      <circle cx="1090" cy="240" r="1.8" opacity="0.45"/>
+      <circle cx="1215" cy="445" r="2.6" opacity="0.60"/>
+      <circle cx="1340" cy="330" r="2.0" opacity="0.50"/>
+      <circle cx="1465" cy="540" r="2.5" opacity="0.55"/>
+      <circle cx="1590" cy="380" r="1.9" opacity="0.45"/>
+      <circle cx="1715" cy="270" r="2.4" opacity="0.55"/>
+      <circle cx="1840" cy="495" r="2.2" opacity="0.50"/>
+      <circle cx="150" cy="680" r="3.2" opacity="0.55"/>
+      <circle cx="410" cy="760" r="2.4" opacity="0.50"/>
+      <circle cx="670" cy="640" r="2.8" opacity="0.60"/>
+      <circle cx="930" cy="740" r="2.2" opacity="0.45"/>
+      <circle cx="1190" cy="670" r="3.4" opacity="0.55"/>
+      <circle cx="1450" cy="775" r="2.4" opacity="0.50"/>
+      <circle cx="1720" cy="660" r="3.0" opacity="0.55"/>
+    </g>
+    <g fill="@base05@">
+      <circle cx="125" cy="510" r="1.6" opacity="0.40"/>
+      <circle cx="290" cy="610" r="2.0" opacity="0.45"/>
+      <circle cx="520" cy="340" r="1.5" opacity="0.35"/>
+      <circle cx="760" cy="580" r="2.2" opacity="0.50"/>
+      <circle cx="890" cy="160" r="1.6" opacity="0.40"/>
+      <circle cx="1040" cy="620" r="1.9" opacity="0.45"/>
+      <circle cx="1270" cy="190" r="1.5" opacity="0.35"/>
+      <circle cx="1395" cy="645" r="2.2" opacity="0.50"/>
+      <circle cx="1635" cy="520" r="1.7" opacity="0.40"/>
+      <circle cx="1805" cy="365" r="2.0" opacity="0.45"/>
+      <circle cx="245" cy="885" r="2.5" opacity="0.45"/>
+      <circle cx="585" cy="860" r="2.2" opacity="0.40"/>
+      <circle cx="825" cy="910" r="2.6" opacity="0.50"/>
+      <circle cx="1115" cy="880" r="2.2" opacity="0.45"/>
+      <circle cx="1365" cy="905" r="2.5" opacity="0.45"/>
+      <circle cx="1645" cy="870" r="2.3" opacity="0.40"/>
+    </g>
+  </g>
+</svg>

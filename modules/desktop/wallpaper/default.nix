@@ -1,48 +1,29 @@
-{ lib, ... }:
 {
-  profiles.pc = {
-    module =
-      { pkgs, config, ... }:
-      let
-        colors = config.lib.stylix.colors;
-        gradient = {
-          black = "base00";
-          white = "base08";
-          blackSplit = 0;
-          whiteSplit = 0.5;
-        };
-        channel = color: component: colors."${color}-dec-${component}";
-        rmsChannel =
-          split: component:
-          "rms(${channel gradient.black component}, ${channel gradient.white component}, ${toString split})";
-      in
-      {
-        stylix = {
-          image = pkgs.runCommandLocal "wallpaper.png" { } ''
-            gradient=$(
-              ${lib.getExe pkgs.gawk} '
-                function rms(start, end, splitPercent) {
-                  return sqrt((1 - splitPercent) * start ^ 2 + splitPercent * end ^ 2) * 100
-                }
-                BEGIN {
-                  printf "rgb(%.6f%%,%.6f%%,%.6f%%),rgb(%.6f%%,%.6f%%,%.6f%%)",
-                    ${rmsChannel gradient.blackSplit "r"},
-                    ${rmsChannel gradient.blackSplit "g"},
-                    ${rmsChannel gradient.blackSplit "b"},
-                    ${rmsChannel gradient.whiteSplit "r"},
-                    ${rmsChannel gradient.whiteSplit "g"},
-                    ${rmsChannel gradient.whiteSplit "b"}
-                }
-              '
-            )
-
-            ${lib.getExe pkgs.imagemagick} \
-              ${./iceman.png} \
-              +level-colors "$gradient" \
-              -colorspace sRGB \
-              $out
-          '';
-        };
-      };
-  };
+  profiles.pc.module =
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
+    let
+      svg = pkgs.replaceVars ./yuletide-hearth.svg (
+        with config.lib.stylix.colors.withHashtag;
+        {
+          inherit
+            base00
+            base01
+            base02
+            base05
+            base07
+            base0A
+            ;
+        }
+      );
+    in
+    {
+      stylix.image = pkgs.runCommandLocal "yuletide-hearth.png" { } ''
+        ${lib.getExe pkgs.librsvg} --width 3840 --height 2160 --output $out ${svg}
+      '';
+    };
 }
