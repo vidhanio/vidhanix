@@ -8,13 +8,13 @@ let
       nix-update-script,
     }:
     let
-      version = "0.5.0-beta.1";
+      version = "0.5.0-beta.2";
 
       src = fetchFromGitHub {
         owner = "sheng-tse";
         repo = "jupynvim";
         tag = "v${version}";
-        hash = "sha256-Rn/qoIwp4CfYAIzRwKspemOyEEslYC3CUSGlebRaPx8=";
+        hash = "sha256-5D/TL1HuuEZ6Z+Suw1Tj31lQUCOjiey4iITmhgwGHiI=";
       };
 
       core = rustPlatform.buildRustPackage {
@@ -23,7 +23,7 @@ let
 
         cargoRoot = "core";
         buildAndTestSubdir = "core";
-        cargoHash = "sha256-/hIY/JWart/5raM8wMCXtdcIlwX7y2iJoZRv3vZAvlg=";
+        cargoHash = "sha256-t9aCEbqzwiBZM7LWQ30f7usHBXOJZNAlH45csMPHqNM=";
 
         # These tests expect a root directory owned by the build user and an
         # unrestricted process environment, neither of which the sandbox provides.
