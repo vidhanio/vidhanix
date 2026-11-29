@@ -9,8 +9,6 @@
       {
         desktop.binds."SUPER + l".cmd = "loginctl lock-session";
 
-        stylix.targets.hyprlock.image.enable = false;
-
         programs.hyprlock = {
           enable = true;
 
