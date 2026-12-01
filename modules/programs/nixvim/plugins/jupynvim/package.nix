@@ -23,10 +23,19 @@ let
 
         cargoRoot = "core";
         buildAndTestSubdir = "core";
+        cargoBuildFlags = [
+          "-p"
+          "jupynvim-core"
+        ];
+        cargoTestFlags = [
+          "-p"
+          "jupynvim-core"
+        ];
         cargoHash = "sha256-t9aCEbqzwiBZM7LWQ30f7usHBXOJZNAlH45csMPHqNM=";
 
-        # These tests expect a root directory owned by the build user and an
-        # unrestricted process environment, neither of which the sandbox provides.
+        # These tests expect a root directory owned by the build user, an
+        # unrestricted process environment, /usr/bin/env, or a host Python
+        # installation, none of which the sandbox provides.
         checkFlags = map (test: "--skip=${test}") [
           "connfile::tests::u3_prepare_root"
           "connfile::tests::u4_choose_root_falls_through_and_names_every_candidate"
@@ -45,7 +54,15 @@ let
           "guard::tests::g3_an_unregistered_group_keeps_running"
           "guard::tests::g4_a_held_lock_keeps_the_dir_and_the_group_is_still_stopped"
           "guard::tests::g8_a_lock_released_soon_after_the_end_of_input_is_waited_for"
+          "kernel::kernelspec::tests::kb5_a_env_shebang_names_a_program_that_must_be_on_the_path"
+          "kernel::kernelspec::tests::kb16_env_words_env_rewrites_are_not_judged"
+          "kernel::kernelspec::tests::kb17_a_path_assignment_before_the_program_is_not_judged"
+          "kernel::kernelspec::tests::kb18_a_shebang_path_is_split_on_space_and_tab_only"
+          "kernel::kernelspec::tests::kb19_a_hash_in_the_shebang_line_is_not_judged"
+          "kernel::kernelspec::tests::kb19c_a_shebang_path_that_is_not_utf8_is_read_as_bytes"
           "kernel::tests::k15_other_processes_keep_no_inherited_fd"
+          "rpc::exec::tests::a_missing_kernel_falls_back_by_the_language_the_editor_reads"
+          "rpc::exec::tests::the_project_env_is_left_for_another_language_and_when_auto_venv_is_off"
         ];
 
         meta = {

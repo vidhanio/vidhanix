@@ -1,6 +1,6 @@
 --- a/lua/jupynvim/notebook/render.lua
 +++ b/lua/jupynvim/notebook/render.lua
-@@ -58,7 +58,7 @@
+@@ -72,7 +72,7 @@
  -- border column. Selection is shown by the far-left gutter bar, NOT the
  -- frame: every box stays the same calm thin style.
  local function box_chars(_)
@@ -9,7 +9,7 @@
  end
  
  -- VSCode layout: the top edge carries only the cell number badge; the
-@@ -471,24 +471,35 @@
+@@ -489,27 +489,38 @@
    end
  
    -- ── boxed editor: code cells always; markdown while being edited ──
@@ -25,17 +25,20 @@
 +  end
    local bc = box_chars(selected)
    local border_hl = busy and HL_BUSY or HL_BORDER   -- whole frame runs the busy color while executing
-   local label = cell.cell_type == "code" and "Python" or "Markdown"
+   local label = cell.cell_type == "code" and Notebook.language_label(nb)
+     or (cell.cell_type == "raw" and "Raw" or "Markdown")
    local hdr = header_line(total_w, gut, cellno, busy, bc)
-   vim.api.nvim_buf_set_extmark(buf, nb.border_ns, range.start, 0, {
+   MD.put_strict(nb, cell.id, range.start, 0, {
 -    virt_lines = { { { hdr, border_hl } } },
 +    virt_lines = focus_lines({ { { hdr, border_hl } } }),
      virt_lines_above = true,
      virt_lines_leftcol = true,
    })
  
-   -- one leftcol extmark for everything under the source: row order inside
-   -- a single extmark is guaranteed (footer, exec bar, images, spacer).
+   -- Under the last source line hang two extmarks, in this order: the blank
+   -- spacer row inside the frame (its own mark, set below), then one leftcol
+   -- mark for the rest (footer, gap row, images, the blank row between
+   -- cells), where row order inside a single extmark is guaranteed.
 -  -- No selection bars here: bars are statuscolumn-only (live), so these
 -  -- rows are selection-independent and never re-render on j/k.
    local lines_below = {}
@@ -48,7 +51,7 @@
    local sub_lead = repeat_char(" ", gut)
    local img_spans, img_base = {}, #lines_below
    if cell.cell_type == "code" then
-@@ -498,14 +509,15 @@
+@@ -526,14 +537,15 @@
        end
      end
    end
@@ -58,43 +61,48 @@
    if range.out_sep and range.out_stop then
      local last_out = math.min(range.out_stop, total) - 1
      if last_out >= 0 then
-       pcall(vim.api.nvim_buf_set_extmark, buf, nb.border_ns, last_out, 0, {
--        virt_lines = { { { " ", "Normal" } } },
+       MD.put(nb, cell.id, last_out, 0, {
+-        virt_lines = { { { " " } } },
 -        virt_lines_leftcol = true,
 +        virt_lines = { { { string.rep(" ", width), "JupynvimOutputBackground" } } },
 +        virt_lines_leftcol = false,
        })
      end
    else
-@@ -545,6 +557,13 @@
+@@ -589,6 +601,13 @@
    if range.out_sep and range.out_stop then
      local out_last = math.min(range.out_stop, total) - 1
      if out_last > range.out_sep then
 +      for row = range.out_sep, out_last do
-+        vim.api.nvim_buf_set_extmark(buf, nb.border_ns, row, 0, {
++        MD.put(nb, cell.id, row, 0, {
 +          line_hl_group = "JupynvimOutputBackground",
 +          number_hl_group = "JupynvimOutputBackground",
 +          priority = 4999,
 +        })
 +      end
        local ltxt = vim.api.nvim_buf_get_lines(buf, out_last, out_last + 1, false)[1] or ""
-       pcall(vim.api.nvim_buf_set_extmark, buf, nb.border_ns, range.out_sep, 0, {
+       MD.put(nb, cell.id, range.out_sep, 0, {
          end_row = out_last,
 --- a/lua/jupynvim/notebook/cellmode.lua
 +++ b/lua/jupynvim/notebook/cellmode.lua
-@@ -152,8 +152,8 @@
+@@ -209,12 +209,12 @@
    local cbusy = cell and nb.cell_state and nb.cell_state[cell.id]
      and nb.cell_state[cell.id].exec_state == "busy"
    local edge = "%#" .. (cbusy and "JupynvimBusy" or "JupynvimBorder") .. "#│%* "
--  if virtnum > 0 then
--    return bar .. "    " .. edge  -- wrap continuation rows carry no number
-+  if virtnum > 0 or not editing then
-+    return bar .. "    " .. edge  -- preserve the frame and gutter width
+-  if virtnum ~= 0 then
+-    -- wrap continuation rows (virtnum > 0) carry no number; the blank row
+-    -- under the last line (virtnum < 0, the spacer) none either
++  if virtnum ~= 0 or not editing then
++    -- wrap continuation rows (virtnum > 0), the blank row under the last
++    -- line (virtnum < 0, the spacer), and cells not being edited carry no number
+     return bar .. "    " .. edge
    end
 -  -- RELATIVE numbering in EVERY cell, anchored on the cell's "current line",
 +  -- RELATIVE numbering only while editing, anchored on the cell's "current line",
    -- which is ALWAYS highlighted ORANGE. The current line is, in order: the live
-@@ -301,11 +301,7 @@
+   -- cursor while you're editing this cell; else the line you last sat on once
+   -- you've edited it (remembered across Esc and across moving away); else, by
+@@ -444,14 +444,10 @@
    local r = ranges[idx]
    local win = vim.fn.bufwinid(buf)
    if win == -1 or not r then return end
@@ -102,12 +110,18 @@
 -  -- redrawn live with the cursor) and NO reveal-scroll: forcing a layout
 -  -- pass via line("w$") + normal! <C-e> on every j/k thrashed redraws
 -  -- (badly, against the gif's continuous frame writes) and made cell
--  -- navigation laggy. nvim's own scrolloff keeps the cell in view.
-+  -- nvim's own scrolloff keeps the cell in view.
+-  -- navigation laggy. nvim's own scrolloff keeps the cell in view. The one
+-  -- exception is the arrival at the first cell, where a cursor move does not
+-  -- bring its top border along: j and k elsewhere cost nothing, and a view
+-  -- already there is left alone.
++  -- nvim's own scrolloff keeps the cell in view. The one exception is the
++  -- arrival at the first cell, where a cursor move does not bring its top
++  -- border along: j and k elsewhere cost nothing, and a view already there
++  -- is left alone.
    pcall(vim.api.nvim_win_set_cursor, win, { r.start + 1, 0 })
+   if idx == 1 then M.reveal_first_border(buf, win, true) end
  end
- 
-@@ -858,14 +854,19 @@
+@@ -1208,15 +1204,20 @@
      end
    end, "jupynvim: cell command mode")
  
@@ -130,3 +144,4 @@
 +      end
      end,
    })
+   -- cursor visibility follows window focus: hidden only while the notebook
