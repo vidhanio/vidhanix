@@ -182,6 +182,21 @@
         "type": "github"
       }
     },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1794870543,
+        "narHash": "sha256-RQc417nQURjHvaUkVFLyvaQ6Px18G7ZHjRF9bYUkScg=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "dbd1288af7a7ec997cb912c034b1a1962938173e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "cursor-shaders": {
       "flake": false,
       "locked": {
@@ -1450,7 +1465,8 @@
         "systems": "systems",
         "tinted-schemes": "tinted-schemes",
         "treefmt-nix": "treefmt-nix",
-        "vidhan-fonts": "vidhan-fonts"
+        "vidhan-fonts": "vidhan-fonts",
+        "viz": "viz"
       }
     },
     "rust-overlay": {
@@ -1465,6 +1481,26 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "83dd732f2428827f35d997deae108a2ced5125f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794911270,
+        "narHash": "sha256-wrtn0XCNjqWbuyDOcN5H+4EwgpmxWy22fAyX8e5Ttuk=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "49f68bf7cd35f3ef31fca584a22cf3d4e13f6fec",
         "type": "github"
       },
       "original": {
@@ -1711,6 +1747,37 @@
       "original": {
         "type": "git",
         "url": "ssh://git@github.com/vidhanio/fonts"
+      }
+    },
+    "viz": {
+      "inputs": {
+        "crane": "crane_2",
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2",
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796324484,
+        "narHash": "sha256-6CdCSM3RsYazns00wyi3xo3ehpbZ/qhx9lQY8aUDCPg=",
+        "owner": "vidhanio",
+        "repo": "viz",
+        "rev": "4b83518def0f3a635113766437a4f70a2fdcd65b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vidhanio",
+        "repo": "viz",
+        "type": "github"
       }
     },
     "xdph": {
