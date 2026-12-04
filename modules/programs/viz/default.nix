@@ -19,6 +19,14 @@
               name = "Pi";
               command = "pi-acp";
             };
+            dsh = {
+              name = "DeepSeek Harness";
+              command = "dsh";
+              args = [
+                "--profile"
+                "acp"
+              ];
+            };
             claude = {
               name = "Claude Code";
               command = "claude-agent-acp";
