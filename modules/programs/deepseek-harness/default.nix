@@ -14,6 +14,14 @@
         );
       in
       {
+        sops.secrets.opencode = { };
+
+        sops.templates."dsh-env" = {
+          content = "OPENCODE_API_KEY=${config.sops.placeholder.opencode}\n";
+          path = "${config.home.homeDirectory}/.dsh/.env";
+          mode = "0400";
+        };
+
         assertions = [
           {
             assertion = presets.small.provider == "opencode-go";
