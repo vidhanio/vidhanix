@@ -49,6 +49,8 @@
             "Projects"
             "Videos"
             ".cache/nix"
+            ".cargo/git"
+            ".cargo/registry"
           ];
         };
       };
