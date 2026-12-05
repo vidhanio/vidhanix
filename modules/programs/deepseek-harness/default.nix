@@ -39,6 +39,19 @@
               config.providers.opencode-go = {
                 apiKeyEnv = "OPENCODE_API_KEY";
                 inherit modelOverrides;
+                # Many agents share one key, so rate limits can last minutes. The
+                # default (5 retries, 10 s cap) gives up after ~15 s and fails the
+                # turn; retry a failed request patiently instead. "always" would
+                # also retry auth and invalid-request errors, so stay "normal".
+                retryPolicy = {
+                  mode = "normal";
+                  maxRetries = 30;
+                  backoff = {
+                    initialDelayMs = 2000;
+                    maxDelayMs = 60000;
+                    jitterRatio = 0.3;
+                  };
+                };
               };
             }
 
