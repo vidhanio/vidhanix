@@ -2,7 +2,7 @@
 {
   profiles.pc = {
     homeModule =
-      { ... }:
+      { config, ... }:
       {
         imports = [ inputs.viz.homeModules.default ];
 
@@ -39,6 +39,12 @@
               name = "Google Antigravity";
               command = "agy";
               args = [ "acp" ];
+            };
+            opencode = {
+              name = "OpenCode";
+              command = "opencode2";
+              args = [ "acp" ];
+              env.OPENCODE_API_KEY.file = config.sops.secrets.opencode.path;
             };
           };
         };
