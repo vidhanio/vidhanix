@@ -13,13 +13,13 @@
         }:
         stdenvNoCC.mkDerivation (finalAttrs: {
           pname = "allo";
-          version = "1.1.1";
+          version = "1.2.3";
 
           src = fetchFromGitHub {
             owner = "joshpuckett";
             repo = "allo";
             tag = "v${finalAttrs.version}";
-            hash = "sha256-NsQsnbz3Vtles3eityzGkSww71ZhNQPBNk3AxXTtU0U=";
+            hash = "sha256-vmYECCpQXxQX0E0wBU/Hc+Un0i1+6gT2E1NqTsEiMfk=";
           };
 
           outputs = [
