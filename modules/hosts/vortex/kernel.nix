@@ -37,6 +37,7 @@
         specialisation.eac.configuration = {
           boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
           hardware.xpadneo.enable = lib.mkForce false;
+          environment.systemPackages = [ pkgs.epic-games-launcher ];
         };
       };
   };
