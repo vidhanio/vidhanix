@@ -28,6 +28,10 @@
 
           boot_dir="$esp/EFI/nixos"
           if [ -d /var/lib/sbctl/keys ]; then
+            fallback="$esp/EFI/systemd/systemd-boot-fallbackx64.efi"
+            if [ -f "$fallback" ]; then
+              ${pkgs.sbctl}/bin/sbctl sign "$fallback"
+            fi
             shopt -s nullglob
             for kernel in "$boot_dir"/*-bzImage.efi; do
               if [[ $kernel == *cachyos-eac* ]]; then
