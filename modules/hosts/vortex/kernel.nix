@@ -2,11 +2,29 @@
 {
   hosts.vortex = {
     module =
-      { lib, pkgs, ... }:
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
       {
         imports = [ inputs.chaotic.nixosModules.default ];
 
         boot.kernelPackages = pkgs.linuxPackages_cachyos;
+
+        boot.loader.systemd-boot.extraInstallCommands = ''
+          boot_dir=${lib.escapeShellArg "${config.boot.loader.efi.efiSysMountPoint}/EFI/nixos"}
+          if [ -d /var/lib/sbctl/keys ]; then
+            shopt -s nullglob
+            for kernel in "$boot_dir"/*-linux-*.efi; do
+              if [[ $kernel == *cachyos-eac* ]]; then
+                continue
+              fi
+              ${pkgs.sbctl}/bin/sbctl sign "$kernel"
+            done
+          fi
+        '';
 
         chaotic.cachyos-eac.enable = true;
         specialisation.eac.configuration = {
