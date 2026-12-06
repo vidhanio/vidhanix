@@ -13,6 +13,13 @@
 
         boot.kernelPackages = pkgs.linuxPackages_cachyos;
 
+        persist.directories = [
+          {
+            directory = "/var/lib/sbctl";
+            mode = "0700";
+          }
+        ];
+
         boot.loader.systemd-boot.extraInstallCommands = ''
           boot_dir=${lib.escapeShellArg "${config.boot.loader.efi.efiSysMountPoint}/EFI/nixos"}
           if [ -d /var/lib/sbctl/keys ]; then
