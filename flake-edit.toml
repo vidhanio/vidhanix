@@ -1,10 +1,12 @@
 [follow]
 ignore = [
+  "chaotic.home-manager",
+  "chaotic.home-manager.nixpkgs",
+  "chaotic.nixpkgs",
   "determinate.nixpkgs",
   "determinate.nix.nixpkgs",
   "hyprland.nixpkgs",
   "llm-agents.nixpkgs",
   "llm-agents.bun2nix.nixpkgs",
-  "nix-cachyos-kernel.nixpkgs",
 ]
 aliases = { nixpkgs = ["nixpkgs-lib"] }
