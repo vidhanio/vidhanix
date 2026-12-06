@@ -21,17 +21,8 @@
         ];
 
         boot.loader.systemd-boot.extraInstallCommands = ''
-          esp=${lib.escapeShellArg config.boot.loader.efi.efiSysMountPoint}
-          install -Dm644 ${pkgs.systemd-boot-cachyos-signed}/systemd-bootx64.efi.signed "$esp/EFI/systemd/systemd-bootx64.efi"
-          install -Dm644 ${pkgs.systemd-boot-cachyos-signed}/systemd-bootx64.efi.signed "$esp/EFI/BOOT/BOOTX64.EFI"
-          install -Dm644 ${pkgs.systemd-boot-cachyos-signed}/systemd-bootx64.efi.signed "$esp/EFI/cachyos-eac/systemd-bootx64.efi"
-
-          boot_dir="$esp/EFI/nixos"
+          boot_dir=${lib.escapeShellArg "${config.boot.loader.efi.efiSysMountPoint}/EFI/nixos"}
           if [ -d /var/lib/sbctl/keys ]; then
-            fallback="$esp/EFI/systemd/systemd-boot-fallbackx64.efi"
-            if [ -f "$fallback" ]; then
-              ${pkgs.sbctl}/bin/sbctl sign "$fallback"
-            fi
             shopt -s nullglob
             for kernel in "$boot_dir"/*-bzImage.efi; do
               if [[ $kernel == *cachyos-eac* ]]; then
