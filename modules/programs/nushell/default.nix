@@ -4,6 +4,7 @@
       { config, ... }:
       {
         programs.nushell.enable = true;
+        environment.shells = [ config.programs.nushell.package ];
         users.defaultUserShell = config.programs.nushell.package;
       };
     homeModule =
