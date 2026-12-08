@@ -95,9 +95,15 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    nixos-apple-silicon = {
-      url = "github:nix-community/nixos-apple-silicon";
-      inputs.nixpkgs.follows = "nixpkgs";
+    aurora = {
+      url = "github:aurora-silicon/nixos-aurora/9baf6e18a66c0d0f9c2922e8033fefa93199bc13";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nuschtos-search.inputs = {
+          nix-index-database.follows = "nix-index-database";
+          flake-utils.inputs.systems.follows = "systems";
+        };
+      };
     };
     sops-nix = {
       url = "github:Mic92/sops-nix";

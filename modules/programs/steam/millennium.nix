@@ -1,18 +1,30 @@
 {
   profiles.pc.module =
-    { config, lib, ... }:
     {
-      systemd.services = lib.mapAttrs' (
-        name: user:
-        lib.nameValuePair "home-manager-${name}" {
-          # Merge settings into the persisted directory, not the mountpoint underneath.
-          unitConfig.RequiresMountsFor = [ "${user.xdg.configHome}/millennium" ];
-        }
-      ) config.home-manager.users;
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      systemd.services = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 (
+        lib.mapAttrs' (
+          name: user:
+          lib.nameValuePair "home-manager-${name}" {
+            # Merge settings into the persisted directory, not the mountpoint underneath.
+            unitConfig.RequiresMountsFor = [ "${user.xdg.configHome}/millennium" ];
+          }
+        ) config.home-manager.users
+      );
     };
 
   profiles.pc.homeModule =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       adwaita = pkgs.fetchFromGitHub {
         owner = "tkashkin";
@@ -21,7 +33,7 @@
         hash = "sha256-BflUVdtuAEDhtoEkF9w0JntaKVUNud3prxMGDST+Tkk=";
       };
     in
-    {
+    lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {
       programs.millennium = {
         enable = true;
         # Millennium only injects dynamic theme colors when the manifest declares

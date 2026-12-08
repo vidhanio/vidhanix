@@ -14,11 +14,12 @@ in
         programs.steam = {
           enable = true;
           package = lib.mkDefault (
-            (if pkgs.stdenv.hostPlatform.isx86_64 then pkgs.steamWithMillennium else pkgs.steam).override {
-              inherit extraEnv;
-            }
+            if pkgs.stdenv.hostPlatform.isx86_64 then
+              pkgs.steamWithMillennium.override { inherit extraEnv; }
+            else
+              pkgs.steam
           );
-          extraCompatPackages = [ pkgs.proton-ge-bin ];
+          extraCompatPackages = lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [ pkgs.proton-ge-bin ];
         };
         hardware.steam-hardware.enable = true;
       };
@@ -51,19 +52,4 @@ in
         ];
       };
   };
-
-  profiles.apple-silicon.module =
-    { self', ... }:
-    {
-      programs.steam.package = self'.packages.muvm-steam.override {
-        millenniumPackage = self'.packages.millennium-arm64;
-        # muvm forwards X11, not the host Wayland socket.
-        extraEnv = extraEnv // {
-          SDL_VIDEODRIVER = "x11";
-          SDL_VIDEO_DRIVER = "x11";
-        };
-      };
-      # Steam asserts 32-bit graphics on x86; the guest gets them from `muvm-steam`.
-      hardware.graphics.enable32Bit = lib.mkForce false;
-    };
 }

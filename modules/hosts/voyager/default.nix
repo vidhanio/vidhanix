@@ -10,6 +10,7 @@
 
     module = {
       imports = [ config.profiles.apple-silicon.module ];
+
       disko.devices.disk.main.device = "/dev/disk/by-id/nvme-APPLE_SSD_AP0256Q_0ba0148a012cb231";
       hardware.monitors.main = {
         name = "eDP-1";
@@ -24,7 +25,6 @@
         };
         scale = 1.33;
       };
-      hardware.asahi.peripheralFirmwareDirectory = ./firmware;
     };
     homeModule = {
       imports = [ config.profiles.apple-silicon.homeModule ];
