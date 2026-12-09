@@ -13,6 +13,7 @@
       "https://nix-community.cachix.org"
       "https://vidhanio.cachix.org"
       "https://nyx-cache.chaotic.cx/"
+      "https://aurorasilicon.org/nixos-aurora/cache"
     ];
     extra-trusted-public-keys = [
       "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
@@ -22,6 +23,7 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "vidhanio.cachix.org-1:Qzk2G10fmck+K+pxP5nvHC5yl/ic315by091/bJpnio="
       "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
+      "aurora-nixos-1:ZxmPNEWsrzgXai+W+dlTE8cachb1xaatfXKK8X8go14="
     ];
   };
 
@@ -94,16 +96,7 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    aurora = {
-      url = "github:aurora-silicon/nixos-aurora/9baf6e18a66c0d0f9c2922e8033fefa93199bc13";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        nuschtos-search.inputs = {
-          nix-index-database.follows = "nix-index-database";
-          flake-utils.inputs.systems.follows = "systems";
-        };
-      };
-    };
+    aurora.url = "github:aurora-silicon/nixos-aurora/main";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

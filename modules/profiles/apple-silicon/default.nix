@@ -4,6 +4,17 @@
   lib,
   ...
 }:
+let
+  auroraOverlays = [
+    inputs.aurora.inputs.apple-silicon.overlays.default
+    inputs.aurora.overlays.default
+  ];
+  auroraPackages = import inputs.aurora.inputs.nixpkgs {
+    system = "aarch64-linux";
+    config.problems.handlers."gtk+".broken = "warn";
+    overlays = auroraOverlays;
+  };
+in
 {
   profiles.apple-silicon = {
     module = {
@@ -21,13 +32,15 @@
         pkgs = lib.mkForce (
           import inputs.nixpkgs {
             system = "aarch64-linux";
-            config = {
-              allowUnfree = true;
-              problems.handlers."gtk+".broken = "warn";
-            };
+            config.allowUnfree = true;
             overlays = [
-              inputs.aurora.inputs.apple-silicon.overlays.default
-              inputs.aurora.overlays.default
+              # Reuse the package paths built by Aurora's cache.
+              (
+                final: prev:
+                lib.getAttrs (builtins.attrNames (
+                  lib.composeManyExtensions auroraOverlays final prev
+                )) auroraPackages
+              )
             ];
           }
         );

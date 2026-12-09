@@ -1,5 +1,12 @@
 [follow]
 ignore = [
+  "aurora.apple-silicon.nixpkgs",
+  "aurora.nixpkgs",
+  "aurora.nuschtos-search.flake-utils.systems",
+  "aurora.nuschtos-search.ixx.nixpkgs",
+  "aurora.nuschtos-search.nix-index-database",
+  "aurora.nuschtos-search.nix-index-database.nixpkgs",
+  "aurora.nuschtos-search.nixpkgs",
   "chaotic.home-manager",
   "chaotic.home-manager.nixpkgs",
   "chaotic.nixpkgs",
