@@ -1316,6 +1316,21 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-latest": {
+      "locked": {
+        "lastModified": 1796587215,
+        "narHash": "sha256-EiDLDIgQP9cMvbkFYiRWvHV5KKOZmHVOHL/kixDK3Rw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "a3ef6ca20a52b0443431b722be005ce3f8c6ce61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-packages": {
       "locked": {
         "lastModified": 1795249095,
@@ -1563,6 +1578,7 @@
         "nix-update": "nix-update",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_6",
+        "nixpkgs-latest": "nixpkgs-latest",
         "nixvim": "nixvim",
         "rex": "rex",
         "sops-nix": "sops-nix",

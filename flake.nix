@@ -41,6 +41,9 @@
     nixpkgs = {
       url = "github:nixos/nixpkgs/nixos-unstable";
     };
+    nixpkgs-latest = {
+      url = "github:nixos/nixpkgs";
+    };
     systems = {
       url = "github:nix-systems/default-linux";
     };
