@@ -5,6 +5,7 @@
   ...
 }:
 let
+  inherit ((import ../../../flake.nix).nixConfig) extra-substituters extra-trusted-public-keys;
   auroraOverlays = [
     inputs.aurora.inputs.apple-silicon.overlays.default
     inputs.aurora.overlays.default
@@ -24,6 +25,12 @@ in
         inputs.aurora.nixosModules.default
         inputs.aurora.nixosModules.installed
       ];
+
+      # Aurora's module registers its cache unconditionally.
+      nix.settings = {
+        extra-substituters = lib.mkForce extra-substituters;
+        extra-trusted-public-keys = lib.mkForce extra-trusted-public-keys;
+      };
 
       hardware.asahi.overlay = null;
       hardware.asahi.peripheralFirmwareDirectory = null;
