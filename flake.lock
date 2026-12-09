@@ -1225,26 +1225,6 @@
         "type": "github"
       }
     },
-    "nix-update": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796197591,
-        "narHash": "sha256-KnBizAzCEBEmG9ocK8OfmMGn720MWXMk1MHsJd9RPTU=",
-        "owner": "Mic92",
-        "repo": "nix-update",
-        "rev": "fbd4818050ac2e816fa68907f35c6cfdc047cc76",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mic92",
-        "repo": "nix-update",
-        "type": "github"
-      }
-    },
     "nixcord": {
       "inputs": {
         "home-manager": [
@@ -1575,7 +1555,6 @@
         "meowland": "meowland",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
-        "nix-update": "nix-update",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_6",
         "nixpkgs-latest": "nixpkgs-latest",
