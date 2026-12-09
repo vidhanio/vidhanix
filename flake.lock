@@ -1889,11 +1889,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796416139,
-        "narHash": "sha256-cdO1fapK0OIbPNplMrVw9Zp8zFbeyWHRO+9ZxoNcyOA=",
+        "lastModified": 1796673356,
+        "narHash": "sha256-0tvZZII7ojsJO/LOXAsFsrKPcKACtA2zsPIA/XUC6og=",
         "owner": "vidhanio",
         "repo": "viz",
-        "rev": "8a21c52c577f314ce0d8a6e040234be6c6e533dd",
+        "rev": "44a96f8141e72d7c4edce3429ef466f4a56f510d",
         "type": "github"
       },
       "original": {
