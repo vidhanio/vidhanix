@@ -1,10 +1,7 @@
-{ inputs, ... }:
 {
   profiles.pc = {
     homeModule = {
       agents = {
-        skills.bundles = [ "${inputs.beautiful-rust}/skills" ];
-
         models = {
           presets = {
             default = {

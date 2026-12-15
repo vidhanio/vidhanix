@@ -200,10 +200,6 @@
     };
 
     # agents
-    beautiful-rust = {
-      url = "github:morganlinton/BeautifulRust";
-      flake = false;
-    };
     llama-cpp = {
       url = "github:ggml-org/llama.cpp";
       inputs = {
