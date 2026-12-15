@@ -153,6 +153,13 @@
         utils.inputs.systems.follows = "systems";
       };
     };
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs = {
+        home-manager.follows = "home-manager";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     meowland = {
       url = "github:vidhanio/meowland";
       inputs = {
