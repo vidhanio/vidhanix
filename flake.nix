@@ -9,7 +9,6 @@
       "https://install.determinate.systems"
       "https://hyprland.cachix.org"
       "https://cache.numtide.com"
-      "https://cache.lantian.pub/lantian"
       "https://nix-community.cachix.org"
       "https://vidhanio.cachix.org"
       "https://nyx-cache.chaotic.cx/"
@@ -18,7 +17,6 @@
       "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "vidhanio.cachix.org-1:Qzk2G10fmck+K+pxP5nvHC5yl/ic315by091/bJpnio="
       "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
@@ -121,6 +119,7 @@
         pre-commit-hooks.inputs.nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         xdph.inputs.nixpkgs.follows = "nixpkgs";
+        hyprtoolkit-lua.inputs.nixpkgs.follows = "nixpkgs";
       };
     };
     stylix = {
