@@ -145,6 +145,10 @@
       url = "github:ardia-browser/ardia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    iets = {
+      url = "github:numtide/iets";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
