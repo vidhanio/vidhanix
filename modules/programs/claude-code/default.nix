@@ -11,6 +11,7 @@
           enableMcpIntegration = true;
           package = packages.claude-code;
           context = config.agents.context;
+          skills = config.agents.skills.finalPackage;
           settings = {
             permissions.defaultMode = "auto";
             attribution = {

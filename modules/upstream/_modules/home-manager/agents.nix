@@ -129,6 +129,16 @@ in
           Nix store paths are also supported.
         '';
       };
+
+      finalPackage = lib.mkOption {
+        type = lib.types.package;
+        readOnly = true;
+        description = ''
+          Merged directory of every configured skill, as installed to
+          {file}`~/.agents/skills/`. Use it to pass the skills through to
+          agents that read skills from elsewhere.
+        '';
+      };
     };
   };
 
@@ -155,6 +165,11 @@ in
       }) cfg.skills.skills;
     in
     {
+      agents.skills.finalPackage = pkgs.symlinkJoin {
+        name = "agent-skills-merged";
+        paths = cfg.skills.bundles;
+      };
+
       agents.skills.bundles =
         map (package: "${package}/share/skills/${package.pname}") cfg.skills.packages
         ++ [
@@ -170,10 +185,7 @@ in
               text = cfg.context;
             };
 
-        ".agents/skills".source = pkgs.symlinkJoin {
-          name = "agent-skills-merged";
-          paths = cfg.skills.bundles;
-        };
+        ".agents/skills".source = cfg.skills.finalPackage;
       };
     };
 }
