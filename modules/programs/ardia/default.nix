@@ -37,6 +37,12 @@
         package = inputs.ardia.packages.${system}.default or arm64Package;
       };
 
+      agents.skills.skills.ardia = pkgs.runCommandLocal "ardia-skill" { } ''
+        HOME=$TMPDIR ${cfg.package}/bin/ardia-cli skills install --target general --no-cua
+        cp -r $TMPDIR/.agents/skills/ardia $out
+        rm $out/.ardia-skill
+      '';
+
       home.sessionVariables.BROWSER = "ardia";
 
       xdg.autostart.entries = lib.mkIf (cfg.finalPackage != null) [
