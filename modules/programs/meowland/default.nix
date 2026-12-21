@@ -64,7 +64,7 @@
               exit 1
             fi
 
-            main="''${XDG_CONFIG_HOME:-$HOME/.config}/net.imput.helium"
+            main="''${XDG_DATA_HOME:-$HOME/.local/share}/ardia-gpui/Chromium"
             cache="''${XDG_CACHE_HOME:-$HOME/.cache}/meowser"
 
             mkdir -p -- "$cache"
@@ -75,16 +75,16 @@
             trap 'exit 143' TERM
 
             if [[ -d "$main" ]]; then
-              cp -a --reflink=auto -- "$main/." "$profile/"
+              mkdir -- "$profile/Chromium"
+              cp -a --reflink=auto -- "$main/." "$profile/Chromium/"
               rm -f -- \
-                "$profile/SingletonLock" \
-                "$profile/SingletonSocket" \
-                "$profile/SingletonCookie"
+                "$profile/Chromium/SingletonLock" \
+                "$profile/Chromium/SingletonSocket" \
+                "$profile/Chromium/SingletonCookie"
             fi
 
             ${lib.getExe config.programs.meowland.package} launch --no-follow \
-              ${lib.getExe config.programs.helium.finalPackage} \
-              "--user-data-dir=$profile" "--app=$1"
+              ${lib.getExe' pkgs.coreutils "env"} "ARDIA_DATA_DIR=$profile" ${lib.getExe config.programs.ardia.finalPackage} "$1"
           '';
         })
       ];

@@ -5,7 +5,7 @@
       environment.etc = {
         "1password/custom_allowed_browsers" = {
           text = ''
-            helium
+            ardia
           '';
           mode = "0755";
         };
@@ -14,7 +14,7 @@
     homeModule =
       { osConfig, ... }:
       {
-        xdg.configFile."net.imput.helium/NativeMessagingHosts/com.1password.1password.json".text =
+        xdg.dataFile."ardia-gpui/Chromium/NativeMessagingHosts/com.1password.1password.json".text =
           lib.toJSON
             {
               name = "com.1password.1password";

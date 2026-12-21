@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  name = "Helium";
-  homepage = "https://helium.computer";
+  name = "Ardia";
+  homepage = "https://ardia.dev";
   maintainers = [ lib.maintainers.vidhanio ];
 }

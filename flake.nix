@@ -141,16 +141,13 @@
     };
 
     # programs
+    ardia = {
+      url = "github:ardia-browser/ardia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        utils.inputs.systems.follows = "systems";
-      };
     };
     hex = {
       url = "github:anomalyco/hex";
