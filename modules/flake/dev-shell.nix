@@ -28,7 +28,7 @@
             deploy-rs
             git
             just
-            nix-output-monitor
+            rom
             sops
 
             config.hk-nix.hk

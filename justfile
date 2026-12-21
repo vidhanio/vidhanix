@@ -25,7 +25,7 @@ systemPackage := nixosConfig + ".system.build.toplevel"
 @run-deploy target *flags: add
     if [ -t 1 ]; then \
         set -o pipefail; \
-        deploy {{ target }} {{ flags }} -- --log-format internal-json -v 2>&1 | nom --json; \
+        deploy {{ target }} {{ flags }} -- --log-format internal-json -v 2>&1 | rom; \
     else \
         deploy {{ target }} {{ flags }}; \
     fi
@@ -45,7 +45,7 @@ systemPackage := nixosConfig + ".system.build.toplevel"
 # Build the configuration, passing extra flags to `nix build`
 @build *flags: add
     if [ -t 1 ]; then \
-        nom build {{ systemPackage }} {{ flags }}; \
+        rom build {{ systemPackage }} -- {{ flags }}; \
     else \
         nix build {{ systemPackage }} {{ flags }}; \
     fi
