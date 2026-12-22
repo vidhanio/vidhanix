@@ -57,6 +57,10 @@ runs:
           build-dir = /nix/build
           accept-flake-config = true
           extra-platforms = x86_64-linux aarch64-linux i686-linux
+          extra-experimental-features = auto-allocate-uids cgroups
+          auto-allocate-uids = true
+          use-cgroups = true
+          extra-system-features = uid-range
     - name: Set Up Cachix
       uses: cachix/cachix-action@v17
       with:
