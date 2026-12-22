@@ -1097,29 +1097,6 @@
         "type": "github"
       }
     },
-    "llama-cpp": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797544935,
-        "narHash": "sha256-x/qu7+vXvrTqP8SKnPCF+fCNRUmPcY9SwputnRoBsQo=",
-        "owner": "ggml-org",
-        "repo": "llama.cpp",
-        "rev": "80ca635e13fe0baadbb82861e5937b0400ce7ba2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ggml-org",
-        "repo": "llama.cpp",
-        "type": "github"
-      }
-    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -1132,11 +1109,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797499250,
-        "narHash": "sha256-Ok2HCXOsiHl3UUceh8AZQFVYEk6N9x+XtvEjAAg00S4=",
+        "lastModified": 1797879647,
+        "narHash": "sha256-vgSk5lLvVYRJxTC49cqqhwalm4umO/rWlBL2zHjePUA=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "9a7d0a883d1da85d420eb58839fba7b857b213c7",
+        "rev": "68bc7c5069b0ae512311c487aa377092f70d1463",
         "type": "github"
       },
       "original": {
@@ -1475,11 +1452,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1796459985,
-        "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -1636,7 +1613,6 @@
         "hyprland": "hyprland",
         "impermanence": "impermanence",
         "import-tree": "import-tree",
-        "llama-cpp": "llama-cpp",
         "llm-agents": "llm-agents",
         "mcsr": "mcsr",
         "meowland": "meowland",
