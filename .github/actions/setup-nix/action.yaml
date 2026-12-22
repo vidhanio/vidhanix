@@ -29,6 +29,10 @@ runs:
         hatchet-protocol: carve
         root-safe-haven: 10240
         mnt-safe-haven: 10240
+    - name: Allow Unprivileged User Namespaces
+      shell: bash
+      # Ubuntu's AppArmor policy blocks Chromium's sandbox inside Nix builds.
+      run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
     - name: Set Up Netrc
       if: inputs.netrc != ''
       shell: bash
