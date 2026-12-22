@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797966178,
-        "narHash": "sha256-6ztGDHYLZHQt1nt0DGp4oRLZNx/vs0i7EMizXeCIwRM=",
+        "lastModified": 1797966580,
+        "narHash": "sha256-ktwo2SMu5TN8vq8SoiJWa8aHgMFcI1xbNwyt1lEny7U=",
         "owner": "ardia-browser",
         "repo": "ardia",
-        "rev": "b22ec93cc12fabf468361515f49d9c26db7a1655",
+        "rev": "03036dc6d61ed15487414a392af600ad43125d3e",
         "type": "github"
       },
       "original": {
@@ -1109,11 +1109,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797966075,
-        "narHash": "sha256-ML2FbKGZVr5qH2hc1E9RelIQnUIG/WxB5j/8K9b6skA=",
+        "lastModified": 1797966501,
+        "narHash": "sha256-YmAy5aJLhPxJ+0SHwZKor9SXKJSdozJd5QB9jh2iWzQ=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d52602de72bed01df8eaf75e274027820dd15b25",
+        "rev": "89d8fb13778d71904b1dfe048efe71ff77d4e5d2",
         "type": "github"
       },
       "original": {
@@ -1351,11 +1351,11 @@
     },
     "nixpkgs-latest": {
       "locked": {
-        "lastModified": 1797965689,
-        "narHash": "sha256-f/1TK/fISNLnmafWUiN0kkwml7LOihYioxk/d2wsY5U=",
+        "lastModified": 1797966167,
+        "narHash": "sha256-w/cT0aYgZBby2/p8TZ5aCw2o1YekV40D2fu0+dDSEkc=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "43e87368f4baec2d79c2d9cb91a86a777524ae5d",
+        "rev": "e24372a2993291289d95bef2ff1af4dbd42bcd0a",
         "type": "github"
       },
       "original": {
