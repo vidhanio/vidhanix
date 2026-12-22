@@ -36,31 +36,16 @@ in
       hardware.asahi.peripheralFirmwareDirectory = null;
       nixpkgs = {
         config = lib.mkForce { };
-        pkgs = lib.mkForce (
-          import inputs.nixpkgs {
-            system = "aarch64-linux";
-            config.allowUnfree = true;
-            overlays = [
-              # Reuse the package paths built by Aurora's cache.
-              (
-                final: prev:
-                lib.getAttrs (builtins.attrNames (
-                  lib.composeManyExtensions auroraOverlays final prev
-                )) auroraPackages
-              )
-            ];
-          }
-        );
+        overlays = [
+          # Reuse the package paths built by Aurora's cache.
+          (
+            final: prev:
+            lib.getAttrs (builtins.attrNames (
+              lib.composeManyExtensions auroraOverlays final prev
+            )) auroraPackages
+          )
+        ];
       };
-
-      # Aurora enables CONFIG_EFI_STUB but does not advertise it to NixOS.
-      boot.kernelPatches = [
-        {
-          name = "efi-boot-stub";
-          patch = null;
-          features.efiBootStub = true;
-        }
-      ];
 
       aurora = {
         desktop = "minimal";
@@ -68,7 +53,6 @@ in
         # Voyager starts the desktop without a password through greetd.
         sep.requirePasswordAfterBoot = false;
       };
-      services.openssh.openFirewall = true;
 
       persist.directories = [
         {
@@ -77,6 +61,7 @@ in
         }
         "/var/lib/fprint"
         "/var/lib/aurora/fex/rootfs"
+        "/var/lib/aurora-stub"
       ];
     };
 
