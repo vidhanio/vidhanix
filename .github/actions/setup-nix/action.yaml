@@ -28,6 +28,7 @@ runs:
       with:
         hatchet-protocol: carve
         root-safe-haven: 10240
+        mnt-safe-haven: 10240
     - name: Set Up Netrc
       if: inputs.netrc != ''
       shell: bash
