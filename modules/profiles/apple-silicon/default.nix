@@ -17,7 +17,7 @@ let
 in
 {
   profiles.apple-silicon = {
-    module = {
+    module = { pkgs, ... }: {
       imports = [
         config.profiles.pc.module
         inputs.aurora.inputs.apple-silicon.nixosModules.default
@@ -39,6 +39,11 @@ in
           )
         ];
       };
+
+      # Stripping after installation removes the module signature Aurora requires.
+      boot.kernelPackages = lib.mkForce (
+        pkgs.linux-asahi.extend (_: prev: { xpadneo = prev.xpadneo.overrideAttrs { dontStrip = true; }; })
+      );
 
       aurora = {
         desktop = "minimal";
