@@ -24,7 +24,9 @@ jobs:
           netrc: ${{ secrets.NETRC }}
       - name: Generate Build Matrix
         id: matrix
-        run: echo "builds=$(nix eval --json .#githubActionsMatrix)" >> "$GITHUB_OUTPUT"
+        run: |
+          builds=$(nix eval --json .#githubActionsMatrix)
+          echo "builds=$builds" >> "$GITHUB_OUTPUT"
 
   build:
     name: >-

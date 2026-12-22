@@ -32,7 +32,9 @@ jobs:
           netrc: ${{ secrets.NETRC }}
       - name: Generate Update Matrix
         id: matrix
-        run: echo "updates=$(nix eval --json .#githubActionsUpdateMatrix)" >> "$GITHUB_OUTPUT"
+        run: |
+          updates=$(nix eval --json .#githubActionsUpdateMatrix)
+          echo "updates=$updates" >> "$GITHUB_OUTPUT"
 
   update:
     name: "Update Package (${{ matrix.system }}): ${{ matrix.name }}"

@@ -27,6 +27,7 @@ runs:
       uses: wimpysworld/nothing-but-nix@v10
       with:
         hatchet-protocol: carve
+        root-safe-haven: 10240
     - name: Set Up Netrc
       if: inputs.netrc != ''
       shell: bash
