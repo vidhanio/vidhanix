@@ -9,41 +9,28 @@
         programs.viz = {
           enable = true;
 
-          settings.server.harnesses = {
-            omp = {
-              name = "Oh My Pi";
-              command = "omp";
-              args = [ "acp" ];
-            };
-            pi = {
-              name = "Pi";
-              command = "pi-acp";
-            };
-            dsh = {
-              name = "DeepSeek Harness";
-              command = "dsh";
-              args = [
-                "--profile"
+          settings.harnesses = {
+            omp.command = [
+              "omp"
+              "acp"
+            ];
+            pi.command = [ "pi-acp" ];
+            dsh.command = [
+              "dsh"
+              "--profile"
+              "acp"
+            ];
+            claude.command = [ "claude-agent-acp" ];
+            codex.command = [ "codex-acp" ];
+            agy.command = [
+              "agy"
+              "acp"
+            ];
+            opencode = {
+              command = [
+                "opencode2"
                 "acp"
               ];
-            };
-            claude = {
-              name = "Claude Code";
-              command = "claude-agent-acp";
-            };
-            codex = {
-              name = "Codex";
-              command = "codex-acp";
-            };
-            agy = {
-              name = "Google Antigravity";
-              command = "agy";
-              args = [ "acp" ];
-            };
-            opencode = {
-              name = "OpenCode";
-              command = "opencode2";
-              args = [ "acp" ];
               env.OPENCODE_API_KEY.file = config.sops.secrets.opencode.path;
             };
           };
