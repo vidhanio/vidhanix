@@ -21,7 +21,8 @@
             pane=$(herdr pane split --current --direction right --cwd "$PWD" --no-focus | jq -er '.result.pane.pane_id')
             printf -v command '%q ' \
               ${lib.getExe config.programs.meowland.package} launch --no-follow \
-              ${lib.getExe' pkgs.coreutils "env"} "ARDIA_DATA_DIR=$profile" ${lib.getExe config.programs.ardia.finalPackage} "$1"
+              ${lib.getExe config.programs.helium.package} \
+              "--user-data-dir=$profile" "--app=$1"
             herdr pane run "$pane" "$command"
           else
             xdg-open "$1"

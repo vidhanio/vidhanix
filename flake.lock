@@ -55,26 +55,6 @@
         "type": "github"
       }
     },
-    "ardia": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797966178,
-        "narHash": "sha256-6ztGDHYLZHQt1nt0DGp4oRLZNx/vs0i7EMizXeCIwRM=",
-        "owner": "ardia-browser",
-        "repo": "ardia",
-        "rev": "b22ec93cc12fabf468361515f49d9c26db7a1655",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ardia-browser",
-        "repo": "ardia",
-        "type": "github"
-      }
-    },
     "aurora": {
       "inputs": {
         "apple-silicon": "apple-silicon",
@@ -581,6 +561,27 @@
         "ref": "50.1",
         "repo": "gnome-shell",
         "type": "gitlab"
+      }
+    },
+    "helium": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "utils": "utils_2"
+      },
+      "locked": {
+        "lastModified": 1796983410,
+        "narHash": "sha256-CD0mapqB8+KV09PjqG447+4SVVroYr42o04B1sIIm14=",
+        "owner": "schembriaiden",
+        "repo": "helium-browser-nix-flake",
+        "rev": "7f83f596613003e1ab4c2d5e9fda4dbf1de7ed2b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "schembriaiden",
+        "repo": "helium-browser-nix-flake",
+        "type": "github"
       }
     },
     "hex": {
@@ -1617,7 +1618,6 @@
     },
     "root": {
       "inputs": {
-        "ardia": "ardia",
         "aurora": "aurora",
         "chaotic": "chaotic",
         "cursor-shaders": "cursor-shaders",
@@ -1626,6 +1626,7 @@
         "disko": "disko",
         "files": "files",
         "flake-parts": "flake-parts",
+        "helium": "helium",
         "hex": "hex",
         "hk-nix": "hk-nix",
         "home-manager": "home-manager_2",
@@ -1883,6 +1884,26 @@
         "owner": "numtide",
         "repo": "flake-utils",
         "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "utils_2": {
+      "inputs": {
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
