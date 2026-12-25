@@ -11,7 +11,6 @@
       "https://cache.numtide.com"
       "https://nix-community.cachix.org"
       "https://vidhanio.cachix.org"
-      "https://blood-nix.cachix.org"
       "https://nyx-cache.chaotic.cx/"
       "https://pkgs.aurorasilicon.org/nixos-aurora/cache"
     ];
@@ -21,7 +20,6 @@
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "vidhanio.cachix.org-1:Qzk2G10fmck+K+pxP5nvHC5yl/ic315by091/bJpnio="
-      "blood-nix.cachix.org-1:Rn5z1w6gncVJEeeT/Ym9s8AWbNj0b3lVwe9UP3d5tgI="
       "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
       "aurora-nixos-1:ZxmPNEWsrzgXai+W+dlTE8cachb1xaatfXKK8X8go14="
     ];
