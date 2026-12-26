@@ -38,6 +38,11 @@
                 magnet = magnet "ae3e64f1d5ff936fe5027a14216453101a0ddbfa" 1991;
                 sha256 = "168a951d3cc691049f2b808bb57466f94f8a2b05be8ff0a4152f5d93f017a5cd";
               }
+              {
+                name = "New Super Mario Bros. Wii (USA) (En,Fr,Es) (Rev 2).zip";
+                magnet = magnet "ae3e64f1d5ff936fe5027a14216453101a0ddbfa" 2374;
+                sha256 = "d9bcfc35ca72d95ea5202fd87875c319fa21f1e0516f550b92e33b97a008daa7";
+              }
             ];
           };
         };
