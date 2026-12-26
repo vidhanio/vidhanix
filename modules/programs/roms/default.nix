@@ -43,6 +43,11 @@
                 magnet = magnet "ae3e64f1d5ff936fe5027a14216453101a0ddbfa" 2374;
                 sha256 = "d9bcfc35ca72d95ea5202fd87875c319fa21f1e0516f550b92e33b97a008daa7";
               }
+              {
+                name = "NBA 2K11 (USA) (En,Fr,Es).zip";
+                magnet = magnet "ae3e64f1d5ff936fe5027a14216453101a0ddbfa" 2268;
+                sha256 = "c9b54daac0c25ac9719777e2732279411a7e4e0113ed4086305d0ff9839fb59c";
+              }
             ];
           };
         };
