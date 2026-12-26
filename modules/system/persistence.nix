@@ -48,7 +48,7 @@
             "Downloads"
             "Projects"
             "Videos"
-            ".cache/nix"
+            ".cache"
             ".cargo/git"
             ".cargo/registry"
           ];
