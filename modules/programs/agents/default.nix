@@ -1,7 +1,10 @@
+{ inputs, ... }:
 {
   profiles.pc = {
     homeModule = {
       agents = {
+        skills.bundles = [ "${inputs.blood}/skills" ];
+
         models = {
           presets = {
             default = {

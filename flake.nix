@@ -208,6 +208,10 @@
     };
 
     # agents
+    blood = {
+      url = "github:anomalyco/blood";
+      flake = false;
+    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs = {

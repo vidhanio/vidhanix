@@ -161,6 +161,22 @@
         "type": "github"
       }
     },
+    "blood": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798359917,
+        "narHash": "sha256-iMHASTtbU3JMkHz/05bNIlGZp42aylasHqXambIfQkQ=",
+        "owner": "anomalyco",
+        "repo": "blood",
+        "rev": "ec710c134c7a8ba7c3650c805234d3b7ec8486e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "blood",
+        "type": "github"
+      }
+    },
     "blood-nix": {
       "inputs": {
         "nixpkgs": "nixpkgs_8"
@@ -1619,6 +1635,7 @@
     "root": {
       "inputs": {
         "aurora": "aurora",
+        "blood": "blood",
         "chaotic": "chaotic",
         "cursor-shaders": "cursor-shaders",
         "deploy-rs": "deploy-rs",
