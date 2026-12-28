@@ -80,6 +80,11 @@ let
         blood load .
       '';
 
+      postBuild = ''
+        mkdir -p "$TMPDIR/blood-out/libexec"
+        blood build bloodshot.project_render.main --release --emit exe --frozen -o "$TMPDIR/blood-out/libexec/bloodshot-project-render"
+      '';
+
       buildInputs = [
         blood-ui
         cairo
@@ -105,7 +110,17 @@ let
 
       postInstall = ''
         installSkill skills/bloodshot
+        install -Dm0755 "$TMPDIR/blood-out/libexec/bloodshot-project-render" "$out/libexec/bloodshot-project-render"
+        wrapProgram "$out/libexec/bloodshot-project-render" \
+          --prefix PATH : ${
+            lib.makeBinPath [
+              (lib.getBin ffmpeg_8)
+              (lib.getBin fontconfig)
+              (lib.getBin shaderc)
+            ]
+          }
         wrapProgram "$out/bin/bloodshot" \
+          --set-default BLOODSHOT_PROJECT_RENDER "$out/libexec/bloodshot-project-render" \
           --prefix PATH : ${
             lib.makeBinPath [
               (lib.getBin ffmpeg_8)
@@ -119,6 +134,7 @@ let
       installCheckPhase = ''
         runHook preInstallCheck
         test "$("$out/bin/bloodshot" --version)" = "bloodshot ${version}"
+        "$out/libexec/bloodshot-project-render" --help >/dev/null
         test -f "$out/share/skills/bloodshot/bloodshot/SKILL.md"
         runHook postInstallCheck
       '';
