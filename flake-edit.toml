@@ -16,6 +16,7 @@ ignore = [
   "llm-agents.nixpkgs",
   "llm-agents.bun2nix.nixpkgs",
   "viz.nixpkgs",
+  "viz.blood-nix",
   "viz.blood-nix.nixpkgs",
 ]
 aliases = { nixpkgs = ["nixpkgs-lib"] }

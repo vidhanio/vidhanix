@@ -179,6 +179,26 @@
     },
     "blood-nix": {
       "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798405436,
+        "narHash": "sha256-Pn6VP3MAGnpnaXUaOhYVxJv5aDk+7TMwEFPqbjku1Es=",
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "rev": "de6fe54b484a098be4a10147310fe958591a29f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "type": "github"
+      }
+    },
+    "blood-nix_2": {
+      "inputs": {
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
@@ -1636,6 +1656,7 @@
       "inputs": {
         "aurora": "aurora",
         "blood": "blood",
+        "blood-nix": "blood-nix",
         "chaotic": "chaotic",
         "cursor-shaders": "cursor-shaders",
         "deploy-rs": "deploy-rs",
@@ -1947,7 +1968,7 @@
     },
     "viz": {
       "inputs": {
-        "blood-nix": "blood-nix",
+        "blood-nix": "blood-nix_2",
         "flake-parts": [
           "flake-parts"
         ],
