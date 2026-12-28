@@ -36,6 +36,7 @@ let
       extraBuildFlags = [ "--frozen" ];
       # Upstream tests need a GPU, system fonts and external media tools.
       doCheck = false;
+      env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-builtins";
 
       src = fetchFromGitHub {
         owner = "anomalyco";
