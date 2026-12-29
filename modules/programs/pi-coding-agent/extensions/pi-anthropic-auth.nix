@@ -8,11 +8,11 @@ let
     }:
     stdenvNoCC.mkDerivation (finalAttrs: {
       pname = "pi-anthropic-auth";
-      version = "3.7.0";
+      version = "3.9.1";
 
       src = fetchzip {
         url = "https://registry.npmjs.org/@gotgenes/pi-anthropic-auth/-/pi-anthropic-auth-${finalAttrs.version}.tgz";
-        hash = "sha256-llCumqozaBQYO04oRZvqtLD88oa2gy8KrVBpBRGpuKY=";
+        hash = "sha256-+GtBAnSEI4nmow7cNGxguHR+igRJHtqoXGzxl4k5nv0=";
       };
 
       dontBuild = true;
