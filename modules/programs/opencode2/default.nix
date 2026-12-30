@@ -17,7 +17,6 @@
           enable = true;
           enableMcpIntegration = true;
           package = inputs'.llm-agents.packages.opencode2;
-          context = config.agents.context;
 
           settings = {
             model = "${presets.small.provider}/${presets.small.model}";
