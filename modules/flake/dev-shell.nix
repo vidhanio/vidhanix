@@ -17,7 +17,7 @@
         allowSubstitutes = false;
         preferLocalBuild = true;
 
-        inherit (config.hk-nix) shellHook;
+        inherit (config.pre-commit) shellHook;
 
         packages =
           with (pkgs.extend (
@@ -31,7 +31,7 @@
             rom
             sops
 
-            config.hk-nix.hk
+            config.pre-commit.settings.package
             config.treefmt.build.wrapper
           ];
       };

@@ -5,6 +5,7 @@
     result.*
 
     .direnv
+    .pre-commit-config.yaml
     __pycache__
   '';
 }
