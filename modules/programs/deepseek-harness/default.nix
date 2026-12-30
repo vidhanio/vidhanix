@@ -4,10 +4,14 @@
       {
         inputs',
         config,
+        lib,
+        osConfig,
+        pkgs,
         ...
       }:
       let
         presets = config.agents.models.presets;
+        searxngCfg = osConfig.services.searx.settings.server;
       in
       {
         sops.secrets.opencode = { };
@@ -50,7 +54,31 @@
             }
 
             {
+              id = "compaction-basic";
+              # A fraction of the context window: 258k tokens of the 1M default.
+              config.thresholdRatio = 0.258;
+            }
+
+            {
+              id = "agent-default-model";
+              config = {
+                inherit (presets.small) provider model;
+                reasoningEffort = presets.small.thinking;
+              };
+            }
+
+            {
               insert = [
+                {
+                  id = "mcp-searxng";
+                  name = "@deepseek-ai/dsh-mcp-client";
+                  config = {
+                    serverName = "searxng";
+                    transport = "stdio";
+                    command = lib.getExe pkgs.mcp-searxng;
+                    env.SEARXNG_URL = "http://${searxngCfg.bindAddress}:${toString searxngCfg.port}";
+                  };
+                }
                 {
                   id = "optional-session-search";
                   name = "cordis:group";
