@@ -212,10 +212,6 @@
       url = "github:anomalyco/blood";
       flake = false;
     };
-    blood-nix = {
-      url = "github:grisetio/blood-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs = {

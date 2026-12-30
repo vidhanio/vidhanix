@@ -2,37 +2,52 @@
 {
   profiles.pc = {
     homeModule =
-      { config, ... }:
+      {
+        config,
+        inputs',
+        pkgs,
+        ...
+      }:
+      let
+        claudeAgentAcp = inputs'.llm-agents.packages.claude-agent-acp.override {
+          claude-code = config.programs.claude-code.finalPackage;
+        };
+        claudeAgentAcpDeepseek = pkgs.symlinkJoin {
+          name = "claude-agent-acp-deepseek";
+          paths = [ claudeAgentAcp ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/claude-agent-acp \
+              --set ANTHROPIC_BASE_URL "https://opencode.ai/zen/go" \
+              --set ANTHROPIC_MODEL "deepseek-v4.1-flash" \
+              --set ANTHROPIC_DEFAULT_OPUS_MODEL "deepseek-v4.1-flash" \
+              --set ANTHROPIC_DEFAULT_SONNET_MODEL "deepseek-v4.1-flash" \
+              --set ANTHROPIC_DEFAULT_HAIKU_MODEL "deepseek-v4.1-flash" \
+              --set CLAUDE_CODE_SUBAGENT_MODEL "deepseek-v4.1-flash" \
+              --set CLAUDE_CODE_SKIP_AUTH_LOGIN "1" \
+              --set CLAUDE_CODE_ENTRYPOINT "sdk-ts"
+          '';
+        };
+      in
       {
         imports = [ inputs.viz.homeModules.default ];
+
+        sops.secrets.opencode = { };
 
         programs.viz = {
           enable = true;
 
           settings.harnesses = {
-            omp = {
-              name = "Oh My Pi";
-              command = [
-                "omp"
-                "acp"
-              ];
-            };
-            pi = {
-              name = "Pi";
-              command = [ "pi-acp" ];
-            };
-            dsh = {
-              name = "DeepSeek Harness";
-              command = [
-                "dsh"
-                "--profile"
-                "acp"
-              ];
-            };
             claude = {
               name = "Claude Code";
               command = [ "claude-agent-acp" ];
               idle_timeout = "1h";
+            };
+            claude-deepseek = {
+              name = "Claude Code (DeepSeek)";
+              command = [ "${claudeAgentAcpDeepseek}/bin/claude-agent-acp" ];
+              idle_timeout = "1h";
+              env.ANTHROPIC_API_KEY.file = config.sops.secrets.opencode.path;
             };
             codex = {
               name = "Codex";
@@ -46,14 +61,6 @@
                 "acp"
               ];
               idle_timeout = "1h";
-            };
-            opencode = {
-              name = "OpenCode";
-              command = [
-                "opencode2"
-                "acp"
-              ];
-              env.OPENCODE_API_KEY.file = config.sops.secrets.opencode.path;
             };
           };
         };
