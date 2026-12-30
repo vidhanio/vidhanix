@@ -168,11 +168,11 @@
     "blood": {
       "flake": false,
       "locked": {
-        "lastModified": 1798609556,
-        "narHash": "sha256-mqzPD2r0Vv6jUy8LgpkwcxYLbaeTktoSQWXP+l/Fuko=",
+        "lastModified": 1798611329,
+        "narHash": "sha256-uEjNmXGUkyN0R9ESSFibr6ULDy+cjqTNPMNKAwQmL/w=",
         "owner": "anomalyco",
         "repo": "blood",
-        "rev": "c5bbdeb92c708e0d016b25b3d4892d608906e33f",
+        "rev": "9613198f36a4ba2cc05d039bf3c8850a9cae1166",
         "type": "github"
       },
       "original": {
@@ -1383,11 +1383,11 @@
     },
     "nixpkgs-latest": {
       "locked": {
-        "lastModified": 1798610062,
-        "narHash": "sha256-+t/gzHYptF6O26Vnd+aoG0jZRTbTdU5MS66i8ca2hlU=",
+        "lastModified": 1798610731,
+        "narHash": "sha256-TcNjosDi+EtJURDzlJxv3eBqVqEKIScmDpL6eAWlaQQ=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "5600100a18a3065913dd4403065e185ea1cc0eff",
+        "rev": "5e9335948136368e7962b0501458460a25132146",
         "type": "github"
       },
       "original": {
