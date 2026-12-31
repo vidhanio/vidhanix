@@ -37,30 +37,41 @@
         programs.viz = {
           enable = true;
 
-          settings.harnesses = {
-            claude = {
-              name = "Claude Code";
-              command = [ "claude-agent-acp" ];
-              idle_timeout = "1h";
-            };
-            claude-deepseek = {
-              name = "Claude Code (DeepSeek)";
-              command = [ "${claudeAgentAcpDeepseek}/bin/claude-agent-acp" ];
-              idle_timeout = "1h";
-              env.ANTHROPIC_API_KEY.file = config.sops.secrets.opencode.path;
-            };
-            codex = {
-              name = "Codex";
-              command = [ "codex-acp" ];
-              idle_timeout = "1h";
-            };
-            agy = {
-              name = "Antigravity";
-              command = [
-                "agy"
-                "acp"
-              ];
-              idle_timeout = "1h";
+          settings = {
+            secrets.opencode = config.sops.secrets.opencode.path;
+
+            usage."opencode-go".token = "opencode";
+
+            harnesses = {
+              claude = {
+                name = "Claude Code";
+                command = [ "claude-agent-acp" ];
+                icon = "claude";
+                idle_timeout = "1h";
+              };
+              claude-deepseek = {
+                name = "Claude Code (DeepSeek)";
+                command = [ "${claudeAgentAcpDeepseek}/bin/claude-agent-acp" ];
+                icon = "deepseek";
+                usage = [ "opencode-go" ];
+                idle_timeout = "1h";
+                env.ANTHROPIC_API_KEY.secret = "opencode";
+              };
+              codex = {
+                name = "Codex";
+                command = [ "codex-acp" ];
+                icon = "openai";
+                idle_timeout = "1h";
+              };
+              agy = {
+                name = "Antigravity";
+                command = [
+                  "agy"
+                  "acp"
+                ];
+                icon = "antigravity";
+                idle_timeout = "1h";
+              };
             };
           };
         };

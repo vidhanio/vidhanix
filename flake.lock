@@ -186,11 +186,11 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1798354638,
-        "narHash": "sha256-U0SY7S+vusGvlsFKnB8NnCu0dQIa5NtPj1oMFs5IuFg=",
+        "lastModified": 1798600939,
+        "narHash": "sha256-nVeUQ5gdyahgbLMw3PXGmhziuj3zdwKysg2yOB8pLdM=",
         "owner": "grisetio",
         "repo": "blood-nix",
-        "rev": "1184c3845963ff726629aad6be5c1450281bcdb1",
+        "rev": "898036717dc578620098d5136ba3d152d5455365",
         "type": "github"
       },
       "original": {
@@ -1976,11 +1976,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798567182,
-        "narHash": "sha256-Q6cMDfJXYNkx6IvnJ3fJ9b9NAS6wDD4tDe7HU3g8AMU=",
+        "lastModified": 1798687640,
+        "narHash": "sha256-0V8JUiwBALEvjkblHmq4bqXuniNM4J9zJ3uM04IliiU=",
         "owner": "vidhanio",
         "repo": "viz",
-        "rev": "4837dbe85f58c9ed7e1fd8d0dddb0746bd3d969e",
+        "rev": "e1958be6ee9e946d71cdd6c2e17995bf632a26e6",
         "type": "github"
       },
       "original": {
