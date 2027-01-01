@@ -9,11 +9,11 @@ let
     }:
     stdenvNoCC.mkDerivation (finalAttrs: {
       pname = "geode";
-      version = "6.2.0";
+      version = "6.2.1";
 
       src = fetchurl {
         url = "https://github.com/geode-sdk/geode/releases/download/v${finalAttrs.version}/geode-v${finalAttrs.version}-win.zip";
-        hash = "sha256-R/HSuB0W2nWqwR4DRhJL4Uu1NwRX7vk17uPUnldVEgk=";
+        hash = "sha256-2lKaaBxzWHBQcF7fJ+Z59p6mMfXvMMz4D5kw43buKXc=";
       };
 
       nativeBuildInputs = [ unzip ];
